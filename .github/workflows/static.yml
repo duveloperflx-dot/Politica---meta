@@ -1,0 +1,128 @@
+# S<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade - Flow App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #0b2545;
+            border-bottom: 2px solid #eef1f6;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #134074;
+            margin-top: 30px;
+        }
+        p, li {
+            font-size: 15px;
+            text-align: justify;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Política de Privacidade</h1>
+    <p>Última atualização: 30 de agosto de 2026</p>
+
+    <p>Esta Política de Privacidade descreve como o aplicativo <strong>Flow App</strong> coleta, usa e compartilha suas informações pessoais quando você interage com nossa plataforma ou realiza login utilizando provedores terceiros.</p>
+
+    <h2>1. Informações que Coletamos</h2>
+    <p>Ao utilizar o login social ou se cadastrar em nossa plataforma, podemos coletar os seguintes dados:</p>
+    <ul>
+        <li><strong>Informações de Perfil Básico:</strong> Nome, endereço de e-mail e foto de perfil fornecidos pelo provedor de autenticação (como Facebook ou Google).</li>
+        <li><strong>Dados de Uso:</strong> Informações sobre como você interage com as funcionalidades do aplicativo.</li>
+    </ul>
+
+    <h2>2. Como Utilizamos Seus Dados</h2>
+    <p>Usamos as informações coletadas estritamente para:</p>
+    <ul>
+        <li>Autenticar sua identidade e permitir o acesso seguro ao aplicativo.</li>
+        <li>Personalizar sua experiência dentro da plataforma de acordo com o fluxo de trabalho.</li>
+        <li>Enviar notificações operacionais importantes e atualizações de segurança.</li>
+    </ul>
+
+    <h2>3. Compartilhamento e Proteção de Dados</h2>
+    <p>Nós <strong>não vendemos, alugamos ou compartilhamos</strong> suas informações pessoais com terceiros para fins de marketing. Seus dados são armazenados em servidores seguros e criptografados, em conformidade com as leis gerais de proteção de dados.</p>
+
+    <h2>4. Direitos do Usuário e Exclusão de Dados</h2>
+    <p>Você tem o direito de acessar, corrigir ou solicitar a exclusão de seus dados pessoais a qualquer momento. Para revogar o acesso do aplicativo e solicitar a remoção completa de seus dados de nossos servidores, basta enviar um e-mail para o suporte informado abaixo.</p>
+
+    <h2>5. Contato</h2>
+    <p>Se você tiver dúvidas sobre esta Política de Privacidade ou desejar exercer seus direitos de exclusão, entre em contato através do e-mail: <strong>suporte@flowapp.com</strong></p>
+
+    <footer>
+        <p>&copy; 2026 Flow App. Todos os direitos reservados.</p>
+    </footer>
+</div>
+
+</body>
+</html>
+le workflow for deploying static content to GitHub Pages
+name: Deploy static content to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
